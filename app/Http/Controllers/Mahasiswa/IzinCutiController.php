@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Karyawan;
+namespace App\Http\Controllers\Mahasiswa;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -13,7 +13,7 @@ class IzinCutiController extends Controller
     public function index()
     {
         $permissions = auth()->user()->permissions()->orderBy('leave_date', 'desc')->paginate(10);
-        return view('karyawan.izin-cuti.index', compact('permissions'));
+        return view('mahasiswa.izin-cuti.index', compact('permissions'));
     }
 
     /**
@@ -53,7 +53,7 @@ class IzinCutiController extends Controller
 
         \App\Models\Permission::create($data);
 
-        return redirect()->route('karyawan.izin.index')->with('success', 'Pengajuan izin/cuti berhasil dikoordinasikan.');
+        return redirect()->route('mahasiswa.izin.index')->with('success', 'Pengajuan izin/cuti berhasil dikoordinasikan.');
     }
 
     /**

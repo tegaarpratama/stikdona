@@ -18,7 +18,7 @@
             <div class="absolute right-0 top-0 w-24 h-24 bg-blue-50 dark:bg-blue-900/10 rounded-bl-full -z-10 group-hover:scale-110 transition-transform"></div>
             <div class="flex justify-between items-start">
                 <div>
-                    <p class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Total Karyawan</p>
+                    <p class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Total Mahasiswa</p>
                     <h3 class="text-3xl font-bold text-gray-900 dark:text-white">{{ $totalEmployees }}</h3>
                 </div>
                 <div class="p-3 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-xl shrink-0">
@@ -53,7 +53,7 @@
                     <svg class="w-4 h-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
                     {{ $presentPercent }}%
                 </span>
-                <span class="text-gray-400 ml-2">dari total karyawan</span>
+                <span class="text-gray-400 ml-2">dari total mahasiswa</span>
             </div>
         </div>
 
@@ -78,13 +78,13 @@
 
         <!-- Total Lokasi -->
         <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-gray-100 dark:border-slate-700 shadow-sm relative overflow-hidden group">
-            <div class="absolute right-0 top-0 w-24 h-24 bg-[#CC0000] bg-opacity-5 dark:bg-red-900/10 rounded-bl-full -z-10 group-hover:scale-110 transition-transform"></div>
+            <div class="absolute right-0 top-0 w-24 h-24 bg-emerald-600 bg-opacity-5 dark:bg-emerald-900/10 rounded-bl-full -z-10 group-hover:scale-110 transition-transform"></div>
             <div class="flex justify-between items-start">
                 <div>
                     <p class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Titik Lokasi</p>
                     <h3 class="text-3xl font-bold text-gray-900 dark:text-white">{{ $totalLocations }}</h3>
                 </div>
-                <div class="p-3 bg-red-100 dark:bg-red-900/30 text-[#CC0000] dark:text-red-400 rounded-xl shrink-0">
+                <div class="p-3 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-xl shrink-0">
                     <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -92,7 +92,7 @@
                 </div>
             </div>
             <div class="mt-4 flex items-center text-sm">
-                <a href="{{ route('admin.lokasi.index') }}" class="text-[#CC0000] dark:text-red-400 hover:underline font-medium flex items-center gap-1">Kelola Lokasi <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg></a>
+                <a href="{{ route('admin.lokasi.index') }}" class="text-emerald-600 dark:text-emerald-400 hover:underline font-medium flex items-center gap-1">Kelola Lokasi <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg></a>
             </div>
         </div>
     </div>
@@ -116,18 +116,18 @@
             </div>
             
             <div class="space-y-3 flex-1 flex flex-col justify-center">
-                <a href="{{ route('admin.karyawan.index') }}?add=true" class="flex items-center gap-4 p-4 rounded-xl border border-gray-100 dark:border-slate-700 hover:border-blue-200 dark:hover:border-blue-800 hover:bg-blue-50 dark:hover:bg-blue-900/10 transition-all group">
+                <a href="{{ route('admin.mahasiswa.index') }}?add=true" class="flex items-center gap-4 p-4 rounded-xl border border-gray-100 dark:border-slate-700 hover:border-blue-200 dark:hover:border-blue-800 hover:bg-blue-50 dark:hover:bg-blue-900/10 transition-all group">
                     <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center group-hover:scale-110 transition-transform">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
                     </div>
                     <div>
-                        <p class="font-bold text-gray-900 dark:text-white text-sm">Tambah Karyawan</p>
-                        <p class="text-[11px] text-gray-500">Daftarkan pegawai baru</p>
+                        <p class="font-bold text-gray-900 dark:text-white text-sm">Tambah Mahasiswa</p>
+                        <p class="text-[11px] text-gray-500">Daftarkan mahasiswa baru</p>
                     </div>
                 </a>
 
-                <a href="{{ route('admin.lokasi.create') }}" class="flex items-center gap-4 p-4 rounded-xl border border-gray-100 dark:border-slate-700 hover:border-[#CC0000]/30 dark:hover:border-[#CC0000]/30 hover:bg-red-50 dark:hover:bg-red-900/10 transition-all group">
-                    <div class="w-10 h-10 rounded-lg bg-red-100 text-[#CC0000] flex items-center justify-center group-hover:scale-110 transition-transform">
+                <a href="{{ route('admin.lokasi.create') }}" class="flex items-center gap-4 p-4 rounded-xl border border-gray-100 dark:border-slate-700 hover:border-emerald-600/30 dark:hover:border-emerald-600/30 hover:bg-emerald-50 dark:hover:bg-emerald-900/10 transition-all group">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center group-hover:scale-110 transition-transform">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path></svg>
                     </div>
                     <div>
@@ -158,7 +158,7 @@
             <table class="w-full text-sm text-left">
                 <thead class="text-xs text-gray-500 dark:text-gray-400 uppercase bg-gray-100 dark:bg-slate-900 border-b border-gray-200 dark:border-slate-700">
                     <tr>
-                        <th class="px-6 py-4 font-bold tracking-wider">Nama Karyawan</th>
+                        <th class="px-6 py-4 font-bold tracking-wider">Nama Mahasiswa</th>
                         <th class="px-6 py-4 font-bold tracking-wider">Waktu Masuk</th>
                         <th class="px-6 py-4 font-bold tracking-wider">Waktu Keluar</th>
                         <th class="px-6 py-4 font-bold tracking-wider text-center">Status Masuk</th>
@@ -170,7 +170,7 @@
                     <tr class="hover:bg-gray-50/50 dark:hover:bg-slate-700/50 transition-colors">
                         <td class="px-6 py-4">
                             <div class="flex items-center gap-3">
-                                <div class="w-8 h-8 rounded-full bg-[#CC0000] text-white flex items-center justify-center font-bold text-xs shrink-0">
+                                <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shrink-0">
                                     {{ substr($attendance->user->name ?? 'U', 0, 1) }}
                                 </div>
                                 <div class="font-medium text-gray-900 dark:text-white">{{ $attendance->user->name ?? 'Unknown User' }}</div>
@@ -333,7 +333,7 @@
                 
                 const label = labelElement.innerText;
                 
-                if(label.includes('Total Karyawan')) h3.innerText = data.totalEmployees;
+                if(label.includes('Total Mahasiswa')) h3.innerText = data.totalEmployees;
                 if(label.includes('Hadir Hari Ini')) h3.innerText = data.presentCount;
                 if(label.includes('Terlambat')) h3.innerText = data.lateCount;
                 if(label.includes('Titik Lokasi')) h3.innerText = data.totalLocations;

@@ -4,7 +4,7 @@
 <div class="space-y-6">
     <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
         <h2 class="text-2xl font-bold text-gray-900 dark:text-white tracking-tight">Lokasi Kantor</h2>
-        <a href="{{ route('admin.lokasi.create') }}" class="inline-flex justify-center items-center px-4 py-2 bg-[#CC0000] text-white rounded-lg text-sm font-medium hover:bg-red-800 transition-colors shadow-sm w-full sm:w-auto">
+        <a href="{{ route('admin.lokasi.create') }}" class="inline-flex justify-center items-center px-4 py-2 bg-emerald-600 text-white rounded-lg text-sm font-medium hover:bg-emerald-700 transition-colors shadow-sm w-full sm:w-auto">
             <svg class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
             </svg>

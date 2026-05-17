@@ -24,11 +24,11 @@ class LoginController extends Controller
 
         if (Auth::guard('web')->attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
-            return redirect()->route('karyawan.beranda');
+            return redirect()->route('mahasiswa.beranda');
         }
 
         return back()->withErrors([
-            'employee_id' => 'ID Karyawan atau password salah.',
+            'employee_id' => 'ID Mahasiswa atau password salah.',
         ])->onlyInput('employee_id');
     }
 

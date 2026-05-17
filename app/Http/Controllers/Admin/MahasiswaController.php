@@ -8,26 +8,26 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password;
 
-class KaryawanController extends Controller
+class MahasiswaController extends Controller
 {
     public function index(Request $request)
     {
         $search = $request->query('search');
         
-        $employees = User::with('shift')->when($search, function ($query, $search) {
+        $mahasiswa = User::with('shift')->when($search, function ($query, $search) {
             return $query->where('name', 'like', "%{$search}%")
                          ->orWhere('employee_id', 'like', "%{$search}%");
         })->orderBy('created_at', 'desc')->paginate(10);
         
         $shifts = \App\Models\Shift::all();
         
-        return view('admin.karyawan.index', compact('employees', 'search', 'shifts'));
+        return view('admin.mahasiswa.index', compact('mahasiswa', 'search', 'shifts'));
     }
 
     public function create()
     {
         $shifts = \App\Models\Shift::all();
-        return view('admin.karyawan.create', compact('shifts'));
+        return view('admin.mahasiswa.create', compact('shifts'));
     }
 
     public function store(Request $request)
@@ -55,23 +55,23 @@ class KaryawanController extends Controller
             'must_change_password' => true,
         ]);
 
-        return redirect()->route('admin.karyawan.index')->with('success', "Karyawan berhasil ditambahkan dengan ID: $employee_id");
+        return redirect()->route('admin.mahasiswa.index')->with('success', "Mahasiswa berhasil ditambahkan dengan NIM: $employee_id");
     }
 
-    public function edit(User $karyawan)
+    public function edit(User $mahasiswa)
     {
         $shifts = \App\Models\Shift::all();
-        return view('admin.karyawan.edit', [
-            'employee' => $karyawan,
+        return view('admin.mahasiswa.edit', [
+            'mahasiswa' => $mahasiswa,
             'shifts' => $shifts
         ]);
     }
 
-    public function update(Request $request, User $karyawan)
+    public function update(Request $request, User $mahasiswa)
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'nullable|string|email|max:255|unique:users,email,' . $karyawan->id,
+            'email' => 'nullable|string|email|max:255|unique:users,email,' . $mahasiswa->id,
             'department' => 'nullable|string|max:255',
             'position' => 'nullable|string|max:255',
             'shift_id' => 'nullable|exists:shifts,id',
@@ -94,24 +94,24 @@ class KaryawanController extends Controller
             $data['must_change_password'] = true;
         }
 
-        $karyawan->update($data);
+        $mahasiswa->update($data);
 
-        return redirect()->route('admin.karyawan.index')->with('success', 'Data karyawan berhasil diupdate.');
+        return redirect()->route('admin.mahasiswa.index')->with('success', 'Data mahasiswa berhasil diupdate.');
     }
 
-    public function destroy(User $karyawan)
+    public function destroy(User $mahasiswa)
     {
-        $karyawan->delete();
-        return redirect()->route('admin.karyawan.index')->with('success', 'Data karyawan berhasil dihapus.');
+        $mahasiswa->delete();
+        return redirect()->route('admin.mahasiswa.index')->with('success', 'Data mahasiswa berhasil dihapus.');
     }
 
-    public function toggleStatus(User $karyawan)
+    public function toggleStatus(User $mahasiswa)
     {
-        $karyawan->update([
-            'is_active' => !$karyawan->is_active
+        $mahasiswa->update([
+            'is_active' => !$mahasiswa->is_active
         ]);
 
-        $status = $karyawan->is_active ? 'diaktifkan' : 'dinonaktifkan';
-        return redirect()->back()->with('success', "Akun {$karyawan->name} berhasil {$status}.");
+        $status = $mahasiswa->is_active ? 'diaktifkan' : 'dinonaktifkan';
+        return redirect()->back()->with('success', "Akun {$mahasiswa->name} berhasil {$status}.");
     }
 }

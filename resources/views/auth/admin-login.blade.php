@@ -2,24 +2,22 @@
 
 @section('content')
 <div class="text-center mb-8 flex flex-col items-center">
-    <!-- Logo Wrapper (High Fidelity Brand Lockup) -->
-    <div class="flex flex-col text-left transition-all -space-y-5 transform scale-110 mb-4">
-        <!-- Baris Atas: Telkom + Ikon -->
-        <div class="flex items-start gap-1.5 relative uppercase text-gray-900">
-            <span class="text-[26px] font-black italic tracking-tighter leading-none"
-                style="position: relative !important; top: 18px !important;">Telkom</span>
+    <!-- Logo Wrapper -->
+    <div class="flex flex-col items-center transition-all transform scale-110 mb-4 gap-2">
+        <!-- Baris Atas: Nama Stikes -->
+        <span class="text-[26px] font-black italic tracking-tighter text-gray-900 leading-none uppercase">
+            STIKES DONA
+        </span>
 
-            <!-- Logo Hand Icon -->
-            <div class="shrink-0 -mt-0.5 -ml-1 transition-all duration-300">
-                <img src="{{ asset('images/te4992t407-telkom-indonesia-logo-telkom-indonesia-tlk-market-capitalization.png') }}"
-                    alt="Logo Icon" class="h-11 w-auto object-contain">
-            </div>
+        <!-- Logo Image -->
+        <div class="shrink-0 transition-all duration-300">
+            <img src="{{ asset('images/logo.png') }}" alt="STIKES Dona Logo" class="h-24 w-auto drop-shadow-md">
         </div>
 
-        <!-- Baris Bawah: Indonesia -->
-        <div class="flex flex-col -space-y-1.5 uppercase text-gray-900">
-            <span class="text-[20px] font-bold leading-none tracking-tighter">Indonesia</span>
-            <span class="text-[8px] font-bold text-gray-500 mt-2.5 lowercase whitespace-nowrap tracking-wide">the world in your hand</span>
+        <!-- Baris Bawah: Tagline -->
+        <div class="flex flex-col items-center uppercase text-gray-900">
+            <span class="text-[20px] font-bold leading-none tracking-tighter">ABSENSI</span>
+            <span class="text-[8px] font-bold text-gray-500 mt-1 lowercase whitespace-nowrap tracking-wide">portal admin</span>
         </div>
     </div>
     
@@ -74,7 +72,7 @@
 
 <div class="mt-6 text-center">
     <a href="{{ route('login') }}" class="inline-flex justify-center items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest hover:bg-gray-50 focus:outline-none focus:border-gray-400 focus:ring-2 focus:ring-[#CC0000] active:bg-gray-100 transition ease-in-out duration-150 w-full">
-        ← Kembali ke Login Karyawan
+        ← Kembali ke Login Mahasiswa
     </a>
 </div>
 @endsection

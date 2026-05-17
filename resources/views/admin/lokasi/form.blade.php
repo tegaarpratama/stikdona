@@ -41,10 +41,10 @@
                     <div class="space-y-6">
                         <!-- Location Name -->
                         <div>
-                            <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nama Lokasi <span class="text-[#CC0000]">*</span></label>
+                            <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nama Lokasi <span class="text-emerald-600">*</span></label>
                             <input type="text" name="name" id="name" x-model="tempName"
-                                class="w-full rounded-xl border-gray-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white shadow-sm focus:border-[#CC0000] focus:ring focus:ring-[#CC0000]/20 @error('name') border-red-500 @enderror" 
-                                required placeholder="Contoh: Telkomsel Smart Office">
+                                class="w-full rounded-xl border-gray-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white shadow-sm focus:border-emerald-600 focus:ring focus:ring-emerald-600/20 @error('name') border-red-500 @enderror" 
+                                required placeholder="Contoh: Kampus Utama STIKES Dona">
                             @error('name')
                                 <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                             @enderror
@@ -53,9 +53,9 @@
                         <div class="grid grid-cols-2 gap-4">
                             <!-- Latitude -->
                             <div>
-                                <label for="latitude" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Latitude <span class="text-[#CC0000]">*</span></label>
+                                <label for="latitude" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Latitude <span class="text-emerald-600">*</span></label>
                                 <input type="text" name="latitude" id="latitude" x-model="lat" @input="updateMapFromInputs"
-                                    class="w-full rounded-xl border-gray-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white shadow-sm focus:border-[#CC0000] focus:ring focus:ring-[#CC0000]/20 font-mono text-sm @error('latitude') border-red-500 @enderror" 
+                                    class="w-full rounded-xl border-gray-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white shadow-sm focus:border-emerald-600 focus:ring focus:ring-emerald-600/20 font-mono text-sm @error('latitude') border-red-500 @enderror" 
                                     required placeholder="-6.2238459">
                                 @error('latitude')
                                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
@@ -64,9 +64,9 @@
 
                             <!-- Longitude -->
                             <div>
-                                <label for="longitude" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Longitude <span class="text-[#CC0000]">*</span></label>
+                                <label for="longitude" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Longitude <span class="text-emerald-600">*</span></label>
                                 <input type="text" name="longitude" id="longitude" x-model="lng" @input="updateMapFromInputs"
-                                    class="w-full rounded-xl border-gray-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white shadow-sm focus:border-[#CC0000] focus:ring focus:ring-[#CC0000]/20 font-mono text-sm @error('longitude') border-red-500 @enderror" 
+                                    class="w-full rounded-xl border-gray-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white shadow-sm focus:border-emerald-600 focus:ring focus:ring-emerald-600/20 font-mono text-sm @error('longitude') border-red-500 @enderror" 
                                     required placeholder="106.8159846">
                                 @error('longitude')
                                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
@@ -76,10 +76,10 @@
 
                         <!-- Radius -->
                         <div>
-                            <label for="radius_meters" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Radius Toleransi (Meter) <span class="text-[#CC0000]">*</span></label>
+                            <label for="radius_meters" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Radius Toleransi (Meter) <span class="text-emerald-600">*</span></label>
                             <div class="relative">
                                 <input type="number" name="radius_meters" id="radius_meters" x-model.number="radius" @input="updateCircle" min="10" 
-                                    class="w-full rounded-xl border-gray-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white shadow-sm focus:border-[#CC0000] focus:ring focus:ring-[#CC0000]/20 pr-16 @error('radius_meters') border-red-500 @enderror" 
+                                    class="w-full rounded-xl border-gray-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white shadow-sm focus:border-emerald-600 focus:ring focus:ring-emerald-600/20 pr-16 @error('radius_meters') border-red-500 @enderror" 
                                     required>
                                 <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-gray-500 text-sm font-bold">
                                     M
@@ -108,14 +108,14 @@
 
                     <div class="mt-8 flex items-center justify-end gap-3 pt-6 border-t border-gray-100 dark:border-slate-700">
                         <button type="button" @click="resetToCurrentLoc" 
-                                class="px-5 py-2.5 text-sm font-bold text-[#CC0000] bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-800 rounded-xl hover:bg-red-100 dark:hover:bg-red-900/40 focus:outline-none transition-colors mr-auto disabled:opacity-50"
+                                class="px-5 py-2.5 text-sm font-bold text-emerald-600 bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-800 rounded-xl hover:bg-red-100 dark:hover:bg-red-900/40 focus:outline-none transition-colors mr-auto disabled:opacity-50"
                                 :disabled="isLoadingLoc">
                             <span x-text="isLoadingLoc ? 'Mencari...' : 'Lokasi Saya'"></span>
                         </button>
                         <a href="{{ route('admin.lokasi.index') }}" class="px-5 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-700 focus:outline-none transition-colors">
                             Batal
                         </a>
-                        <button type="submit" class="px-6 py-2.5 text-sm font-bold text-white bg-[#CC0000] border border-transparent rounded-xl hover:bg-red-800 focus:outline-none shadow-md hover:shadow-lg transition-all active:scale-95">
+                        <button type="submit" class="px-6 py-2.5 text-sm font-bold text-white bg-emerald-600 border border-transparent rounded-xl hover:bg-emerald-700 focus:outline-none shadow-md hover:shadow-lg transition-all active:scale-95">
                             Simpan Lokasi
                         </button>
                     </div>
@@ -188,8 +188,8 @@
 
                     // Tambah Area Radius
                     this.circle = L.circle([initialLat, initialLng], {
-                        color: '#CC0000',
-                        fillColor: '#CC0000',
+                        color: '#059669',
+                        fillColor: '#059669',
                         fillOpacity: 0.15,
                         weight: 2,
                         radius: this.radius || 50

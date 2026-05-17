@@ -161,11 +161,11 @@ document.addEventListener('DOMContentLoaded', () => {
         btnCheckin.addEventListener('click', async () => {
             const locationId = btnCheckin.getAttribute('data-location-id');
             const shiftId = btnCheckin.getAttribute('data-shift-id');
+            const origContent = btnCheckin.innerHTML;
             
             try {
                 btnCheckin.disabled = true;
-                const origContent = btnCheckin.innerHTML;
-                btnCheckin.innerHTML = '<span class="animate-spin text-2xl font-black">◌</span>';
+                btnCheckin.innerHTML = '<span class="animate-spin text-2xl font-black mx-auto">◌</span>';
                 
                 showToast('Verifikasi lokasi...', 'info');
                 const pos = await getCurrentPosition();
@@ -188,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 setTimeout(() => window.location.reload(), 1500);
             } catch (error) {
                 btnCheckin.disabled = false;
-                btnCheckin.innerHTML = `<span class="text-xl font-black tracking-tight uppercase">M A S U K</span>`;
+                btnCheckin.innerHTML = origContent;
                 const msg = error.response?.data?.message || error.message || 'Terjadi kesalahan';
                 showToast(msg, 'error');
             }
@@ -198,9 +198,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // 4. Check-out Action
     if (btnCheckout) {
         btnCheckout.addEventListener('click', async () => {
+            const origContent = btnCheckout.innerHTML;
             try {
                 btnCheckout.disabled = true;
-                btnCheckout.innerHTML = '<span class="animate-spin text-2xl font-black">◌</span>';
+                btnCheckout.innerHTML = '<span class="animate-spin text-2xl font-black mx-auto">◌</span>';
                 
                 showToast('Verifikasi lokasi...', 'info');
                 const pos = await getCurrentPosition();
@@ -216,7 +217,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 setTimeout(() => window.location.reload(), 1500);
             } catch (error) {
                 btnCheckout.disabled = false;
-                btnCheckout.innerHTML = `<span class="text-lg font-black tracking-tight uppercase">P U L A N G</span>`;
+                btnCheckout.innerHTML = origContent;
                 const msg = error.response?.data?.message || error.message || 'Gagal absen keluar';
                 showToast(msg, 'error');
             }

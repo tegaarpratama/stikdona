@@ -17,7 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
         
         $middleware->redirectTo(
             guests: '/login',
-            users: '/karyawan/beranda'
+            users: '/mahasiswa/beranda'
         );
     })
     ->withExceptions(function (Exceptions $exceptions): void {

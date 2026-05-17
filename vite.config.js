@@ -9,7 +9,8 @@ export default defineConfig({
                 'resources/css/app.css', 
                 'resources/js/app.js',
                 'resources/js/pages/auth/login.js',
-                'resources/js/pages/karyawan/dashboard.js'
+                'resources/js/pages/mahasiswa/dashboard.js',
+                'resources/js/pages/mahasiswa/absen.js'
             ],
             refresh: true,
         }),

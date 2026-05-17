@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Karyawan;
+namespace App\Http\Controllers\Mahasiswa;
 
 use App\Http\Controllers\Controller;
 use App\Models\Attendance;
@@ -30,9 +30,25 @@ class BerandaController extends Controller
             ->first();
             
         $shift = Shift::where('is_active', true)->first();
-        $location = Location::where('is_active', true)->first(); // Use first active location for now
+        $location = Location::where('is_active', true)->first();
 
-        return view('karyawan.beranda', compact('attendance', 'shift', 'location'));
+        return view('mahasiswa.beranda', compact('attendance', 'shift', 'location'));
+    }
+
+    public function absenPage()
+    {
+        $user = Auth::user();
+        $today = Carbon::today();
+        
+        $attendance = Attendance::where('user_id', $user->id)
+            ->whereDate('date', $today)
+            ->with('shift')
+            ->first();
+            
+        $shifts = Shift::where('is_active', true)->orderBy('checkin_start')->get();
+        $location = Location::where('is_active', true)->first();
+
+        return view('mahasiswa.absen', compact('attendance', 'shifts', 'location'));
     }
 
     public function checkin(Request $request)

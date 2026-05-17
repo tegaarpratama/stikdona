@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Karyawan;
+namespace App\Http\Controllers\Mahasiswa;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -14,7 +14,7 @@ class ProfilSayaController extends Controller
     public function show()
     {
         $user = Auth::user();
-        return view('karyawan.profil-saya', compact('user'));
+        return view('mahasiswa.profil-saya', compact('user'));
     }
 
     public function update(Request $request)

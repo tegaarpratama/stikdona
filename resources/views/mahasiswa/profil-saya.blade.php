@@ -23,13 +23,13 @@
         </div>
     @endif
 
-    <form method="POST" action="{{ route('karyawan.profile.update') }}" enctype="multipart/form-data">
+    <form method="POST" action="{{ route('mahasiswa.profile.update') }}" enctype="multipart/form-data">
         @csrf
         <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
             <!-- Profile Card & Photo -->
             <div class="md:col-span-4 space-y-6">
                 <div class="bg-white dark:bg-slate-800 rounded-[2.5rem] shadow-sm border border-gray-100 dark:border-slate-700 p-8 text-center relative overflow-hidden transition-all duration-300">
-                    <div class="absolute top-0 left-0 w-full h-24 bg-gradient-to-br from-[#CC0000] to-red-600 -z-0"></div>
+                    <div class="absolute top-0 left-0 w-full h-24 bg-gradient-to-br from-emerald-600 to-teal-500 -z-0"></div>
                     
                     <div class="relative z-10">
                         <div class="group relative w-32 h-32 mx-auto mb-4">
@@ -37,7 +37,7 @@
                                 @if($user->photo_url)
                                     <img id="preview-img" src="{{ asset('storage/' . $user->photo_url) }}" alt="Profile" class="w-full h-full object-cover rounded-full">
                                 @else
-                                    <div id="placeholder-avatar" class="w-full h-full bg-slate-100 dark:bg-slate-700 text-[#CC0000] flex items-center justify-center text-4xl font-black rounded-full uppercase leading-none">
+                                    <div id="placeholder-avatar" class="w-full h-full bg-slate-100 dark:bg-slate-700 text-emerald-600 flex items-center justify-center text-4xl font-black rounded-full uppercase leading-none">
                                         {{ substr($user->name, 0, 1) }}
                                     </div>
                                     <img id="preview-img" class="w-full h-full object-cover rounded-full hidden">
@@ -71,7 +71,7 @@
                 <!-- Profile Information -->
                 <div class="bg-white dark:bg-slate-800 rounded-[2.5rem] shadow-sm border border-gray-100 dark:border-slate-700 overflow-hidden transition-all duration-300">
                     <div class="px-8 py-6 border-b border-gray-100 dark:border-slate-700 flex items-center gap-4 bg-gray-50/30 dark:bg-slate-800/50">
-                        <div class="p-2 bg-red-50 dark:bg-red-900/20 rounded-xl text-red-600">
+                        <div class="p-2 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl text-emerald-600">
                             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
                         </div>
                         <div>
@@ -83,11 +83,11 @@
                     <div class="p-8 grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div class="space-y-2">
                             <label class="text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest ml-1">Nama Lengkap</label>
-                            <input type="text" name="name" value="{{ old('name', $user->name) }}" required class="w-full h-12 px-4 rounded-2xl bg-gray-50 dark:bg-slate-900 border-gray-200 dark:border-slate-700 dark:text-white focus:ring-4 focus:ring-red-500/10 focus:border-[#CC0000] transition-all font-semibold outline-none">
+                            <input type="text" name="name" value="{{ old('name', $user->name) }}" required class="w-full h-12 px-4 rounded-2xl bg-gray-50 dark:bg-slate-900 border-gray-200 dark:border-slate-700 dark:text-white focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all font-semibold outline-none">
                         </div>
                         <div class="space-y-2">
                             <label class="text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest ml-1">Email</label>
-                            <input type="email" name="email" value="{{ old('email', $user->email) }}" required class="w-full h-12 px-4 rounded-2xl bg-gray-50 dark:bg-slate-900 border-gray-200 dark:border-slate-700 dark:text-white focus:ring-4 focus:ring-red-500/10 focus:border-[#CC0000] transition-all font-semibold outline-none">
+                            <input type="email" name="email" value="{{ old('email', $user->email) }}" required class="w-full h-12 px-4 rounded-2xl bg-gray-50 dark:bg-slate-900 border-gray-200 dark:border-slate-700 dark:text-white focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all font-semibold outline-none">
                         </div>
                     </div>
                 </div>
@@ -108,20 +108,20 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div class="space-y-2 md:col-span-2">
                                 <label class="text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest ml-1">Password Saat Ini (Untuk Keamanan)</label>
-                                <input type="password" name="current_password" class="w-full h-12 px-4 rounded-2xl bg-gray-50 dark:bg-slate-900 border-gray-200 dark:border-slate-700 dark:text-white focus:ring-4 focus:ring-red-500/10 focus:border-[#CC0000] transition-all font-semibold outline-none" placeholder="Isi hanya jika ingin mengubah password">
+                                <input type="password" name="current_password" class="w-full h-12 px-4 rounded-2xl bg-gray-50 dark:bg-slate-900 border-gray-200 dark:border-slate-700 dark:text-white focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all font-semibold outline-none" placeholder="Isi hanya jika ingin mengubah password">
                             </div>
                             <div class="space-y-2">
                                 <label class="text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest ml-1">Password Baru</label>
-                                <input type="password" name="password" class="w-full h-12 px-4 rounded-2xl bg-gray-50 dark:bg-slate-900 border-gray-200 dark:border-slate-700 dark:text-white focus:ring-4 focus:ring-red-500/10 focus:border-[#CC0000] transition-all font-semibold outline-none">
+                                <input type="password" name="password" class="w-full h-12 px-4 rounded-2xl bg-gray-50 dark:bg-slate-900 border-gray-200 dark:border-slate-700 dark:text-white focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all font-semibold outline-none">
                             </div>
                             <div class="space-y-2">
                                 <label class="text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest ml-1">Konfirmasi Password</label>
-                                <input type="password" name="password_confirmation" class="w-full h-12 px-4 rounded-2xl bg-gray-50 dark:bg-slate-900 border-gray-200 dark:border-slate-700 dark:text-white focus:ring-4 focus:ring-red-500/10 focus:border-[#CC0000] transition-all font-semibold outline-none">
+                                <input type="password" name="password_confirmation" class="w-full h-12 px-4 rounded-2xl bg-gray-50 dark:bg-slate-900 border-gray-200 dark:border-slate-700 dark:text-white focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all font-semibold outline-none">
                             </div>
                         </div>
                         
                         <div class="mt-10 flex justify-end">
-                            <button type="submit" class="group flex items-center gap-3 px-10 py-4 bg-slate-900 dark:bg-[#CC0000] text-white rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] shadow-xl hover:scale-105 active:scale-95 transition-all">
+                            <button type="submit" class="group flex items-center gap-3 px-10 py-4 bg-slate-900 dark:bg-emerald-600 text-white rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] shadow-xl hover:scale-105 active:scale-95 transition-all">
                                 <span>Simpan Perubahan</span>
                                 <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
                             </button>

@@ -4,7 +4,7 @@
 <div class="space-y-6">
     <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
         <h2 class="text-2xl font-bold text-gray-900 tracking-tight">Master Shift</h2>
-        <a href="{{ route('admin.shift.create') }}" class="inline-flex justify-center items-center px-4 py-2 bg-[#CC0000] text-white rounded-lg text-sm font-medium hover:bg-red-800 transition-colors shadow-sm w-full sm:w-auto">
+        <a href="{{ route('admin.shift.create') }}" class="inline-flex justify-center items-center px-4 py-2 bg-emerald-600 text-white rounded-lg text-sm font-medium hover:bg-emerald-700 transition-colors shadow-sm w-full sm:w-auto">
             <svg class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
             </svg>
@@ -64,7 +64,7 @@
                                 <a href="{{ route('admin.shift.edit', $shift->id) }}" class="text-blue-600 dark:text-blue-400 hover:text-blue-900 dark:hover:text-blue-300 p-1.5 bg-blue-50 dark:bg-blue-900/20 rounded-lg hover:bg-blue-100 dark:hover:bg-blue-900/40 transition-colors" title="Edit">
                                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
                                 </a>
-                                <form action="{{ route('admin.shift.destroy', $shift->id) }}" method="POST" class="inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus shift ini? Data kehadiran karyawan pada shift ini mungkin akan terpengaruh.');">
+                                <form action="{{ route('admin.shift.destroy', $shift->id) }}" method="POST" class="inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus shift ini? Data kehadiran mahasiswa pada shift ini mungkin akan terpengaruh.');">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="text-red-600 dark:text-red-400 hover:text-red-900 dark:hover:text-red-300 p-1.5 bg-red-50 dark:bg-red-900/20 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/40 transition-colors" title="Delete">

@@ -16,7 +16,7 @@
             <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Riwayat dan pengajuan permohonan ketidakhadiran Anda.</p>
         </div>
         
-        <button @click="openModal()" class="inline-flex justify-center items-center px-6 py-3 bg-[#CC0000] text-white rounded-2xl text-sm font-bold hover:bg-red-800 transition-all shadow-lg shadow-red-500/20 w-full sm:w-auto active:scale-95 group">
+        <button @click="openModal()" class="inline-flex justify-center items-center px-6 py-3 bg-gradient-to-r from-emerald-600 to-teal-500 text-white rounded-2xl text-sm font-bold hover:from-emerald-700 hover:to-teal-600 transition-all shadow-lg shadow-emerald-500/20 w-full sm:w-auto active:scale-95 group">
             <svg class="h-5 w-5 mr-2 group-hover:rotate-90 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
             </svg>
@@ -111,7 +111,7 @@
             <div class="relative w-full max-w-xl rounded-[2.5rem] bg-white dark:bg-slate-800 shadow-2xl p-8 md:p-10 text-left border border-white/20">
                 
                 <div class="flex items-center gap-4 mb-8">
-                    <div class="p-3 bg-red-100 dark:bg-red-900/30 rounded-2xl text-[#CC0000]">
+                    <div class="p-3 bg-emerald-100 dark:bg-emerald-900/30 rounded-2xl text-emerald-600">
                         <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
@@ -122,12 +122,12 @@
                     </div>
                 </div>
 
-                <form action="{{ route('karyawan.izin.store') }}" method="POST" enctype="multipart/form-data" class="space-y-5">
+                <form action="{{ route('mahasiswa.izin.store') }}" method="POST" enctype="multipart/form-data" class="space-y-5">
                     @csrf
                     
                     <div class="space-y-2">
                         <label class="text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-[0.2em] ml-1">Tipe Pengajuan</label>
-                        <select name="leave_type" required class="w-full h-12 px-4 rounded-2xl bg-gray-50 dark:bg-slate-900 border-gray-200 dark:border-slate-700 dark:text-white focus:ring-4 focus:ring-red-500/10 focus:border-[#CC0000] transition-all font-semibold appearance-none">
+                        <select name="leave_type" required class="w-full h-12 px-4 rounded-2xl bg-gray-50 dark:bg-slate-900 border-gray-200 dark:border-slate-700 dark:text-white focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all font-semibold appearance-none">
                             <option value="">-- Pilih Tipe --</option>
                             <option value="IZIN">Izin (Kepentingan/Urusan)</option>
                             <option value="SAKIT">Sakit (Butuh Istirahat)</option>
@@ -138,17 +138,17 @@
                     <div class="grid grid-cols-2 gap-5">
                         <div class="space-y-2">
                             <label class="text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-[0.2em] ml-1">Mulai Tanggal</label>
-                            <input type="date" name="leave_date" required class="w-full h-12 px-4 rounded-2xl bg-gray-50 dark:bg-slate-900 border-gray-200 dark:border-slate-700 dark:text-white focus:ring-4 focus:ring-red-500/10 focus:border-[#CC0000] transition-all font-semibold">
+                            <input type="date" name="leave_date" required class="w-full h-12 px-4 rounded-2xl bg-gray-50 dark:bg-slate-900 border-gray-200 dark:border-slate-700 dark:text-white focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all font-semibold">
                         </div>
                         <div class="space-y-2">
                             <label class="text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-[0.2em] ml-1">Sampai (Opsional)</label>
-                            <input type="date" name="end_date" class="w-full h-12 px-4 rounded-2xl bg-gray-50 dark:bg-slate-900 border-gray-200 dark:border-slate-700 dark:text-white focus:ring-4 focus:ring-red-500/10 focus:border-[#CC0000] transition-all font-semibold">
+                            <input type="date" name="end_date" class="w-full h-12 px-4 rounded-2xl bg-gray-50 dark:bg-slate-900 border-gray-200 dark:border-slate-700 dark:text-white focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all font-semibold">
                         </div>
                     </div>
 
                     <div class="space-y-2">
                         <label class="text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-[0.2em] ml-1">Alasan Penjelasan</label>
-                        <textarea name="reason" required class="w-full p-4 rounded-2xl bg-gray-50 dark:bg-slate-900 border-gray-200 dark:border-slate-700 dark:text-white focus:ring-4 focus:ring-red-500/10 focus:border-[#CC0000] transition-all font-semibold" rows="3" placeholder="Sertakan detail alasan Anda..."></textarea>
+                        <textarea name="reason" required class="w-full p-4 rounded-2xl bg-gray-50 dark:bg-slate-900 border-gray-200 dark:border-slate-700 dark:text-white focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all font-semibold" rows="3" placeholder="Sertakan detail alasan Anda..."></textarea>
                     </div>
 
                     <div class="space-y-2">
@@ -163,7 +163,7 @@
                         <button type="button" @click="showModal = false" class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] hover:text-slate-600 dark:hover:text-slate-300 transition-colors">
                             Batal
                         </button>
-                        <button type="submit" class="px-10 py-4 text-xs font-black text-white bg-[#CC0000] rounded-full hover:bg-red-800 shadow-[0_15px_30px_rgba(204,0,0,0.3)] transition-all active:scale-95 uppercase tracking-widest">
+                        <button type="submit" class="px-10 py-4 text-xs font-black text-white bg-gradient-to-r from-emerald-600 to-teal-500 rounded-full hover:from-emerald-700 hover:to-teal-600 shadow-[0_15px_30px_rgba(16,185,129,0.3)] transition-all active:scale-95 uppercase tracking-widest">
                             Kirim Sekarang
                         </button>
                     </div>

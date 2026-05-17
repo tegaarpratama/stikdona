@@ -29,6 +29,8 @@ class User extends Authenticatable
         'photo_url',
         'is_active',
         'must_change_password',
+        'gaji_pokok',
+        'tunjangan',
     ];
 
     public function shift()

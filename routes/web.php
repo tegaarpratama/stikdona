@@ -2,9 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
-use App\Http\Controllers\Karyawan\BerandaController as KaryawanBerandaController;
-use App\Http\Controllers\Karyawan\RiwayatAbsenController as KaryawanRiwayatAbsenController;
-use App\Http\Controllers\Karyawan\ProfilSayaController as KaryawanProfilSayaController;
+use App\Http\Controllers\Mahasiswa\BerandaController as MahasiswaBerandaController;
+use App\Http\Controllers\Mahasiswa\RiwayatAbsenController as MahasiswaRiwayatAbsenController;
+use App\Http\Controllers\Mahasiswa\ProfilSayaController as MahasiswaProfilSayaController;
 use Illuminate\Support\Facades\Auth;
 
 Route::get('/', function () {
@@ -12,12 +12,12 @@ Route::get('/', function () {
         return redirect()->route('admin.beranda');
     }
     if (Auth::guard('web')->check()) {
-        return redirect()->route('karyawan.beranda');
+        return redirect()->route('mahasiswa.beranda');
     }
     return redirect()->route('login');
 });
 
-// ========== AUTH: EMPLOYEE ==========
+// ========== AUTH: MAHASISWA ==========
 Route::middleware('guest')->group(function () {
     Route::get('login', [LoginController::class, 'showLoginForm'])->name('login');
     Route::post('login', [LoginController::class, 'login'])->name('login.post');
@@ -33,7 +33,7 @@ Route::middleware('guest')->prefix('admin')->group(function () {
 Route::post('logout', [LoginController::class, 'logout'])->name('logout');
 
 use App\Http\Controllers\Admin\BerandaController as AdminBerandaController;
-use App\Http\Controllers\Admin\KaryawanController as AdminKaryawanController;
+use App\Http\Controllers\Admin\MahasiswaController as AdminMahasiswaController;
 use App\Http\Controllers\Admin\LokasiController as AdminLokasiController;
 use App\Http\Controllers\Admin\ShiftController as AdminShiftController;
 use App\Http\Controllers\Admin\LaporanController as AdminLaporanController;
@@ -43,8 +43,8 @@ use App\Http\Controllers\Admin\IzinCutiController as AdminIzinCutiController;
 Route::middleware(['auth:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('beranda', [AdminBerandaController::class, 'index'])->name('beranda');
     Route::get('api/stats', [AdminBerandaController::class, 'getStats'])->name('get-stats');
-    Route::resource('karyawan', AdminKaryawanController::class);
-    Route::post('karyawan/{karyawan}/toggle-status', [AdminKaryawanController::class, 'toggleStatus'])->name('karyawan.toggle-status');
+    Route::resource('mahasiswa', AdminMahasiswaController::class);
+    Route::post('mahasiswa/{mahasiswa}/toggle-status', [AdminMahasiswaController::class, 'toggleStatus'])->name('mahasiswa.toggle-status');
     Route::resource('lokasi', AdminLokasiController::class);
     Route::post('lokasi/{lokasi}/toggle-status', [AdminLokasiController::class, 'toggleStatus'])->name('lokasi.toggle-status');
     Route::resource('shift', AdminShiftController::class);
@@ -55,26 +55,28 @@ Route::middleware(['auth:admin'])->prefix('admin')->name('admin.')->group(functi
     
     Route::get('/laporan', [AdminLaporanController::class, 'index'])->name('laporan.index');
     Route::resource('izin-cuti', AdminIzinCutiController::class);
+
 });
 
-use App\Http\Controllers\Karyawan\IzinCutiController as KaryawanIzinCutiController;
+use App\Http\Controllers\Mahasiswa\IzinCutiController as MahasiswaIzinCutiController;
 
-// ========== KARYAWAN ROUTES ==========
-Route::middleware(['auth:web'])->prefix('karyawan')->name('karyawan.')->group(function () {
-    Route::get('/beranda', [KaryawanBerandaController::class, 'index'])->name('beranda');
+// ========== MAHASISWA ROUTES ==========
+Route::middleware(['auth:web'])->prefix('mahasiswa')->name('mahasiswa.')->group(function () {
+    Route::get('/beranda', [MahasiswaBerandaController::class, 'index'])->name('beranda');
+    Route::get('/absen', [MahasiswaBerandaController::class, 'absenPage'])->name('absen');
     
     // Profile Management
-    Route::get('profile', [KaryawanProfilSayaController::class, 'show'])->name('profile');
-    Route::post('profile', [KaryawanProfilSayaController::class, 'update'])->name('profile.update');
+    Route::get('profile', [MahasiswaProfilSayaController::class, 'show'])->name('profile');
+    Route::post('profile', [MahasiswaProfilSayaController::class, 'update'])->name('profile.update');
 
-    Route::post('/absen-masuk', [KaryawanBerandaController::class, 'checkin'])->name('absen-masuk');
-    Route::post('/absen-pulang', [KaryawanBerandaController::class, 'checkout'])->name('absen-pulang');
+    Route::post('/absen-masuk', [MahasiswaBerandaController::class, 'checkin'])->name('absen-masuk');
+    Route::post('/absen-pulang', [MahasiswaBerandaController::class, 'checkout'])->name('absen-pulang');
 
-    Route::get('/riwayat', [KaryawanRiwayatAbsenController::class, 'index'])->name('riwayat');
-    Route::get('/profil', [KaryawanProfilSayaController::class, 'show'])->name('profil');
-    Route::post('/profil', [KaryawanProfilSayaController::class, 'update'])->name('profil.update');
+    Route::get('/riwayat', [MahasiswaRiwayatAbsenController::class, 'index'])->name('riwayat');
+    Route::get('/profil', [MahasiswaProfilSayaController::class, 'show'])->name('profil');
+    Route::post('/profil', [MahasiswaProfilSayaController::class, 'update'])->name('profil.update');
 
-    Route::resource('izin-cuti', KaryawanIzinCutiController::class)->names([
+    Route::resource('izin-cuti', MahasiswaIzinCutiController::class)->names([
         'index' => 'izin.index',
         'create' => 'izin.create',
         'store' => 'izin.store',

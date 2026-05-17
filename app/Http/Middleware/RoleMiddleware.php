@@ -22,9 +22,9 @@ class RoleMiddleware
 
         if (Auth::user()->role !== $role) {
             if (Auth::user()->isAdmin()) {
-                return redirect()->route('admin.dashboard');
+                return redirect()->route('admin.beranda');
             }
-            return redirect()->route('karyawan.beranda');
+            return redirect()->route('mahasiswa.beranda');
         }
 
         return $next($request);

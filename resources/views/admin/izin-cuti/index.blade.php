@@ -23,8 +23,8 @@
                 Export Laporan
             </a>
             <div class="flex rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-800 p-1">
-                <a href="{{ route('admin.izin-cuti.index') }}" class="px-4 py-2 text-sm font-medium rounded-md {{ !$status ? 'bg-[#CC0000] text-white shadow-sm' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white' }}">Semua</a>
-                <a href="{{ route('admin.izin-cuti.index', ['status' => 'PENDING']) }}" class="px-4 py-2 text-sm font-medium rounded-md {{ $status == 'PENDING' ? 'bg-[#CC0000] text-white shadow-sm' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white' }}">Menunggu</a>
+                <a href="{{ route('admin.izin-cuti.index') }}" class="px-4 py-2 text-sm font-medium rounded-md {{ !$status ? 'bg-emerald-600 text-white shadow-sm' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white' }}">Semua</a>
+                <a href="{{ route('admin.izin-cuti.index', ['status' => 'PENDING']) }}" class="px-4 py-2 text-sm font-medium rounded-md {{ $status == 'PENDING' ? 'bg-emerald-600 text-white shadow-sm' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white' }}">Menunggu</a>
             </div>
         </div>
     </div>
@@ -41,7 +41,7 @@
                 <thead class="bg-gray-50 dark:bg-slate-900/80 text-gray-900 dark:text-gray-200 border-b border-gray-100 dark:border-slate-700 uppercase text-xs">
                     <tr>
                         <th class="px-6 py-4 font-semibold uppercase tracking-wider">Tanggal Pengajuan</th>
-                        <th class="px-6 py-4 font-semibold uppercase tracking-wider">Karyawan</th>
+                        <th class="px-6 py-4 font-semibold uppercase tracking-wider">Mahasiswa</th>
                         <th class="px-6 py-4 font-semibold uppercase tracking-wider">Tipe</th>
                         <th class="px-6 py-4 font-semibold uppercase tracking-wider">Tanggal Izin</th>
                         <th class="px-6 py-4 font-semibold uppercase tracking-wider text-center">Status</th>
@@ -79,7 +79,7 @@
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                             @if($permission->status == 'PENDING')
-                            <button @click="openModal({{ json_encode($permission->load('user')) }})" class="inline-flex items-center px-4 py-2 bg-[#CC0000] text-white rounded-lg text-xs font-bold hover:bg-red-800 transition-all shadow-sm transform hover:scale-105 active:scale-95">
+                            <button @click="openModal({{ json_encode($permission->load('user')) }})" class="inline-flex items-center px-4 py-2 bg-emerald-600 text-white rounded-lg text-xs font-bold hover:bg-emerald-700 transition-all shadow-sm transform hover:scale-105 active:scale-95">
                                 PROSES
                             </button>
                             @else
@@ -95,7 +95,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                 </svg>
                                 <p class="text-sm font-bold tracking-tight">Tidak ada data ditemukan.</p>
-                                <p class="text-xs mt-1 opacity-60">Semua pengajuan dari karyawan akan muncul di sini.</p>
+                                <p class="text-xs mt-1 opacity-60">Semua pengajuan dari mahasiswa akan muncul di sini.</p>
                             </div>
                         </td>
                     </tr>
@@ -127,7 +127,7 @@
                 
                 <div class="space-y-4 text-sm text-gray-600 dark:text-gray-300">
                     <div class="grid grid-cols-3 gap-2 border-b border-gray-50 dark:border-slate-700 pb-2">
-                        <div class="text-gray-500">Karyawan</div>
+                        <div class="text-gray-500">Mahasiswa</div>
                         <div class="col-span-2 font-medium text-gray-900 dark:text-white" x-text="currentPermission.user?.name || 'Unknown'"></div>
                     </div>
                     <div class="grid grid-cols-3 gap-2 border-b border-gray-50 dark:border-slate-700 pb-2">
@@ -154,7 +154,7 @@
                     @method('PUT')
                     <div>
                         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Tindakan</label>
-                        <select name="status" x-model="status" class="w-full rounded-lg border-gray-300 dark:border-slate-700 dark:bg-slate-900 dark:text-white shadow-sm focus:border-[#CC0000] focus:ring focus:ring-[#CC0000]/20">
+                        <select name="status" x-model="status" class="w-full rounded-lg border-gray-300 dark:border-slate-700 dark:bg-slate-900 dark:text-white shadow-sm focus:border-emerald-600 focus:ring focus:ring-emerald-600/20">
                             <option value="APPROVED">Setujui Pengajuan</option>
                             <option value="REJECTED">Tolak Pengajuan</option>
                         </select>
@@ -162,14 +162,14 @@
 
                     <div x-show="status === 'REJECTED'">
                         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Alasan Penolakan</label>
-                        <textarea name="rejection_reason" class="w-full rounded-lg border-gray-300 dark:border-slate-700 dark:bg-slate-900 dark:text-white shadow-sm focus:border-[#CC0000] focus:ring focus:ring-[#CC0000]/20" rows="3" placeholder="Berikan alasan penolakan..."></textarea>
+                        <textarea name="rejection_reason" class="w-full rounded-lg border-gray-300 dark:border-slate-700 dark:bg-slate-900 dark:text-white shadow-sm focus:border-emerald-600 focus:ring focus:ring-emerald-600/20" rows="3" placeholder="Berikan alasan penolakan..."></textarea>
                     </div>
 
                     <div class="flex items-center justify-end gap-3 pt-4 border-t border-gray-100 dark:border-slate-700 mt-6">
                         <button type="button" @click="showModal = false" class="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors">
                             Batal
                         </button>
-                        <button type="submit" class="px-6 py-2 text-sm font-bold text-white bg-[#CC0000] border border-transparent rounded-lg hover:bg-red-800 transition-all shadow-md transform hover:scale-105 active:scale-95">
+                        <button type="submit" class="px-6 py-2 text-sm font-bold text-white bg-emerald-600 border border-transparent rounded-lg hover:bg-emerald-700 transition-all shadow-md transform hover:scale-105 active:scale-95">
                             Simpan Keputusan
                         </button>
                     </div>
